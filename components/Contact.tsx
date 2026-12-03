@@ -20,7 +20,8 @@ export default function Contact() {
   }, []);
 
   const submit = async () => {
-    if (!form.name || !form.email || !form.message) {
+    const required = [form.name, form.email, form.business, form.plan, form.message];
+    if (required.some((v) => !v.trim())) {
       setStatus("invalid");
       return;
     }
@@ -61,8 +62,8 @@ export default function Contact() {
               <input id="contact-email" name="email" type="email" autoComplete="email" value={form.email} onChange={(e) => update("email", e.target.value)} placeholder="you@email.com" />
             </div>
             <div className="field">
-              <label htmlFor="contact-business">Business</label>
-              <input id="contact-business" name="business" autoComplete="organization" value={form.business} onChange={(e) => update("business", e.target.value)} placeholder="Business name (optional)" />
+              <label htmlFor="contact-business">Business *</label>
+              <input id="contact-business" name="business" autoComplete="organization" value={form.business} onChange={(e) => update("business", e.target.value)} placeholder="Business name" />
             </div>
             {/* Honeypot — humans never see or fill this field */}
             <div className="hp-field" aria-hidden="true">
@@ -78,7 +79,7 @@ export default function Contact() {
               />
             </div>
             <div className="field" role="group" aria-labelledby="contact-plan-label">
-              <label id="contact-plan-label">Interested in</label>
+              <label id="contact-plan-label">Interested in *</label>
               <div className="plan-chips">
                 {plans.map((p) => (
                   <button
@@ -102,7 +103,7 @@ export default function Contact() {
             </button>
             <div aria-live="polite">
               {status === "ok" && <div className="msg-ok">Got it — I&apos;ll be in touch within a day.</div>}
-              {status === "invalid" && <div className="msg-err">Almost there — name, email, and a quick note are all I need.</div>}
+              {status === "invalid" && <div className="msg-err">Almost there. Fill in everything marked * and I&apos;ll take it from here.</div>}
               {status === "err" && (
                 <div className="msg-err">
                   Hm, that didn&apos;t go through. Try again in a minute, or email me
