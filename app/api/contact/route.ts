@@ -13,7 +13,9 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: true });
     }
 
-    if (!name || !email || !message) {
+    // Business and plan are required too: blank ones were mostly spam pitches.
+    const required = [name, email, business, plan, message];
+    if (required.some((v) => typeof v !== "string" || !v.trim())) {
       return NextResponse.json({ error: "Missing fields" }, { status: 400 });
     }
 
@@ -35,7 +37,7 @@ export async function POST(req: Request) {
         to: ["hello@builtbyaxl.com"],
         reply_to: email,
         subject: `New project inquiry — ${name}`,
-        text: `Name: ${name}\nEmail: ${email}\nBusiness: ${business || "—"}\nInterested in: ${plan || "—"}\n\n${message}`,
+        text: `Name: ${name}\nEmail: ${email}\nBusiness: ${business}\nInterested in: ${plan}\n\n${message}`,
       }),
     });
 
